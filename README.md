@@ -6,9 +6,9 @@ MentorEdu is a web application for finding mentors, requesting sessions, and man
 
 ## Video walkthrough
 
-[![Watch the MentorEdu walkthrough](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-preview.jpg)](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.mp4)
+![Animated walkthrough of MentorEdu, its AI Assistant, and Admin AI review](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.gif)
 
-[Watch or download the 28-second demo (MP4)](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.mp4). It shows the landing page, the AI Assistant answering a mentor search question, and the Admin AI review of a sample application.
+[Download the MP4](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.mp4). It shows the landing page, the AI Assistant answering a mentor search question, and the Admin AI review of a sample application.
 
 ## What to try
 
