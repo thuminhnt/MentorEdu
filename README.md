@@ -1,151 +1,39 @@
-# EduMentor Backend
+# MentorEdu
 
-ASP.NET Core 8 Web API — Nền tảng kết nối Mentor-Student.
+MentorEdu is a web application for finding mentors, requesting sessions, and managing mentoring activity.
 
-## Prerequisites
+[Live demo](https://mentoredu-demo.onrender.com/) · [Backend](https://github.com/thuminhnt/MentorEdu) · [Frontend](https://github.com/thuminhnt/my-app) · [Local configuration](CONFIGURATION.md)
 
-- .NET 8.0 SDK
-- SQL Server (LocalDB hoặc full)
-- Node.js 18+ (cho frontend `my-app`)
-- ngrok (cho MoMo/VNPay IPN callback)
+## What to try
 
----
+| Role | Features |
+| --- | --- |
+| Student | Browse mentor profiles, request a session, check order history, and use the wallet. |
+| Mentor | Manage a mentor profile, review requests, and communicate with students. |
+| Admin | Review mentor applications and inspect the AI score, reasoning, and flags. |
+| AI Assistant | Ask questions about finding mentors, booking, and using MentorEdu. |
 
-## 1. Clone & Restore
+### AI CV review and chatbot
 
-```bash
-git clone <repo-url>
-cd MentorEdu
-dotnet restore
-```
+- **CV review** reads supported application attachments, summarizes strengths and concerns, and produces an assessment for Admin. Try **Mentor Applications → AI Analysis** with authorized Admin access.
+- **AI Assistant** opens from the chat button. Try asking “How do I find a React mentor?”
+- The hosted demo can fall back to **Groq** when Gemini is unavailable or reaches quota.
 
-## 2. Cấu hình User Secrets (API Keys)
+Public visitors can browse the live demo. Contact the repository owner to arrange access to the Mentor or Admin workflows.
 
-Các API key **không lưu trong `appsettings.json`** mà dùng `dotnet user-secrets` để bảo mật.
+## VNPay sandbox
 
-**## Chạy lần lượt các lệnh trong file key-secrets vào trong folder `MentorEdu/`.**
+From a signed-in student or mentor account, open **Wallet → Deposit → VNPay**. On the VNPay **Test** page, choose a domestic card and select **NCB**.
 
-> Kiểm tra lại: `dotnet user-secrets list`
+| Field | Sandbox value |
+| --- | --- |
+| Card number | `9704198526191432198` |
+| Cardholder | `NGUYEN VAN A` |
+| Issue date | `07/15` |
+| OTP | `123456` |
 
-## 3. Cấu hình ngrok (bắt buộc cho thanh toán MoMo/VNPay)
+The test card is for VNPay Sandbox only. See the [VNPay sandbox guide](https://sandbox.vnpaytest.vn/apis/docs/gioi-thieu/).
 
-MoMo và VNPay gửi IPN callback (server-to-server) nên cần URL public. Dùng ngrok để tạo tunnel.
+## This repository
 
-**Bước 1**: Login trên [ngrok.com](https://ngrok.com), bấm vào **Authtokens** → chọn **Add Authtoken** → copy cột ID, chạy:
-
-```bash
-ngrok config add-authtoken 2xxxxxxxxxxxxxxxxxxxxx
-```
-
-Sau đó khởi chạy tunnel:
-
-```bash
-ngrok http https://localhost:7082
-```
-
-> Dùng `https://localhost:7082` thay vì chỉ số port vì backend chạy HTTPS.
-
-Sau khi chạy, ngrok sẽ hiện URL kiểu:
-
-```
-Forwarding   https://abc123def456.ngrok-free.app -> https://localhost:7082
-```
-
-**Bước 2**: Copy URL ngrok và cập nhật `appsettings.json`:
-
-```json
-"MoMo": {
-    "IpnUrl": "https://abc123def456.ngrok-free.app/api/Wallet/momo/ipn"
-},
-"VNPay": {
-    "IpnUrl": "https://abc123def456.ngrok-free.app/api/Wallet/vnpay/ipn"
-}
-```
-
-> ⚠️ **Lưu ý**: Mỗi lần khởi động lại ngrok, URL sẽ đổi → phải cập nhật lại `IpnUrl` trong `appsettings.json`.
-
-## 4. Chạy ứng dụng
-
-**Bước 3**: Mở 2 terminal:
-
-```bash
-# Terminal 1 — Backend (folder MentorEdu)
-dotnet run
-
-# Terminal 2 — Frontend (folder my-app)
-cd my-app
-npm install
-npm run dev
-```
-
-Truy cập: **http://localhost:5173**
-
-Backend API: **https://localhost:7082**
-
-Swagger: **https://localhost:7082/swagger**
-
-## 5. Tài khoản Demo (Seed Data)
-
-Database tự động seed dữ liệu mẫu khi chạy lần đầu, bao gồm 3 tài khoản chính:
-
-| Vai trò | Email | Mật khẩu |
-|---------|-------|----------|
-| **Admin** | `admin@mentor-edu.local` | `Admin123!` |
-| **Student** | `student@mentor-edu.local` | `Student123!` |
-| **Mentor** | `mentor@mentor-edu.local` | `Mentor123!` |
-
-Ngoài ra còn 10 tài khoản mentor mẫu (`mentor01@mentor-edu.local` → `mentor10@mentor-edu.local`) với mật khẩu chung `Password123!`.
-
-> ⚠️ Seed chỉ chạy **một lần** khi DB chưa có tài khoản admin. Nếu muốn seed lại, xóa database rồi chạy `dotnet run`.
-
-## 6. Thanh toán Test
-
-### MoMo Sandbox
-Login → Wallet → Deposit → chọn MoMo → nhập số tiền → xác nhận → redirect sang trang MoMo test.
-
-### VNPay Sandbox
-Login → Wallet → Deposit → chọn VNPay → nhập số tiền → xác nhận → redirect sang VNPay.
-
-Thẻ test wallet: https://sandbox.vnpayment.vn/apis/vnpay-demo/
-
-Thẻ test:
-| Ngân hàng | Số thẻ | Tên chủ thẻ | Ngày phát hành | OTP |
-|-----------|--------|-------------|----------------|-----|
-| NCB | 9704198526191432198 | NGUYEN VAN A | 07/15 | 123456 |
-
-### Bank Transfer (VietQR)
-Login → Wallet → Deposit → chọn Bank Transfer → nhập số tiền → quét QR → chuyển khoản → Admin xác nhận.
-
-## 7. Database
-
-```bash
-# Tạo migration mới
-dotnet ef migrations add MigrationName
-
-# Áp dụng migration
-dotnet ef database update
-```
-
-Database tự tạo khi chạy `dotnet run` lần đầu (nếu chưa có).
-
-## Project Structure
-
-```
-MentorEdu/
-├── Controllers/Api/    # API Controllers
-├── Services/           # Business Logic Layer
-├── Repositories/       # Data Access Layer
-├── Models/             # Domain Models & Enums
-├── DTOs/               # Data Transfer Objects
-├── Data/               # DbContext & Migrations
-├── Hubs/               # SignalR (Chat)
-└── docs/               # Documentation
-
-my-app/                 # React + Vite Frontend
-├── src/
-│   ├── api/            # Axios API clients
-│   ├── components/     # Reusable components
-│   ├── pages/          # Page components
-│   └── routes/         # App routing
-└── public/
-```
+ASP.NET Core 8 Web API, Entity Framework Core, and SignalR. The React interface lives in the [frontend repository](https://github.com/thuminhnt/my-app).
