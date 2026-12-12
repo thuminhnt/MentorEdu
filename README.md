@@ -19,7 +19,11 @@ MentorEdu is a web application for finding mentors, requesting sessions, and man
 - **AI Assistant** opens from the chat button. Try asking “How do I find a React mentor?”
 - The hosted demo can fall back to **Groq** when Gemini is unavailable or reaches quota.
 
-Public visitors can browse the live demo. Contact the repository owner to arrange access to the Mentor or Admin workflows.
+![MentorEdu AI Assistant answering a question about finding a React mentor](docs/screenshots/ai-assistant.png)
+
+### Demo access
+
+The seeded Mentor demo uses `mentor@mentor-edu.local`. Contact the repository owner for the demo password or to arrange an Admin walkthrough.
 
 ## VNPay sandbox
 
