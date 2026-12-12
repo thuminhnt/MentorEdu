@@ -6,9 +6,11 @@ MentorEdu is a web application for finding mentors, requesting sessions, and man
 
 ## Video walkthrough
 
-![Animated walkthrough of MentorEdu, its AI Assistant, and Admin AI review](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.gif)
+**Student · 0–14s** — Ask the AI Assistant how to find a React mentor. It explains how to search by skill, send a booking request and track the reply.
 
-[Download the MP4](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.mp4). It shows the landing page, the AI Assistant answering a mentor search question, and the Admin AI review of a sample application.
+**Admin · 14–27s** — Open a sample mentor application and inspect the AI assessment. The reviewer can see why the AI recommends a manual check when it cannot verify the CV.
+
+![Animated walkthrough of MentorEdu, its AI Assistant, and Admin AI review](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.gif)
 
 ## What to try
 
