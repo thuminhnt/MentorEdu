@@ -31,7 +31,7 @@ MentorEdu is a web application for finding mentors, requesting sessions, and man
 
 ### Demo access
 
-The seeded Mentor demo uses `mentor@mentor-edu.local`. Contact the repository owner for the demo password or to arrange an Admin walkthrough.
+The seeded Mentor demo uses `mentorTest@example.com-pwd: Mentor123!`. Contact the repository owner for the demo password or to arrange an Admin walkthrough.
 
 ## VNPay sandbox
 
