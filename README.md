@@ -10,7 +10,7 @@ MentorEdu is a web application for finding mentors, requesting sessions, and man
 
 **Admin · 14–27s** — Open a sample mentor application and inspect the AI assessment. The reviewer can see why the AI recommends a manual check when it cannot verify the CV.
 
-![Animated walkthrough of MentorEdu, its AI Assistant, and Admin AI review](https://raw.githubusercontent.com/thuminhnt/my-app/main/docs/demo/mentoredu-walkthrough.gif)
+![Animated walkthrough of MentorEdu, its AI Assistant, and Admin AI review](https://cdn.jsdelivr.net/gh/thuminhnt/my-app@077cd9c/docs/demo/mentoredu-walkthrough.gif)
 
 ## What to try
 
@@ -27,7 +27,7 @@ MentorEdu is a web application for finding mentors, requesting sessions, and man
 - **AI Assistant** opens from the chat button. Try asking “How do I find a React mentor?”
 - The hosted demo can fall back to **Groq** when Gemini is unavailable or reaches quota.
 
-![MentorEdu AI Assistant answering a question about finding a React mentor](docs/screenshots/ai-assistant.png)
+![MentorEdu AI Assistant answering a question about finding a React mentor](https://cdn.jsdelivr.net/gh/thuminhnt/my-app@077cd9c/docs/screenshots/ai-assistant.png)
 
 ### Demo access
 
